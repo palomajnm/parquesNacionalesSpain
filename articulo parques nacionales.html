@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los 16 Parques Nacionales de España con Información Detallada</title>
+    <style>
+        :root {
+            /* Definimos variables de color para que sea más fácil cambiar el tema */
+            --color-fondo-principal: #3e3f4e;
+            --color-texto-principal: #f0f0f0;
+            --color-borde-dorado: wheat;
+            --color-fondo-articulo: #9a8c7a;
+            --color-fondo-titulo: #6b705c;
+            --color-sombra: rgba(233, 233, 229, 0.4);
+        }
+
+        body {
+            background-color: var(--color-fondo-principal);
+            margin: 0; /* Reseteamos margen estándar */
+            padding: 20px;
+            color: var(--color-texto-principal);
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Contenedor principal para centrar el contenido en pantallas muy anchas */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            border: 2px solid var(--color-borde-dorado);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--color-sombra);
+            padding: 30px 20px;
+            margin-bottom: 40px;
+            background-color: rgba(255,255,255,0.05); /* Un ligero fondo para destacar */
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        /* MEJORA 3: Navegación semántica en lugar de <select> */
+        .indice-rapido {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: inline-block; /* Para que no ocupe todo el ancho */
+        }
+
+        .indice-rapido h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            color: var(--color-borde-dorado);
+        }
+
+        .indice-rapido ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .indice-rapido a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            background-color: var(--color-fondo-titulo);
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+            border: 1px solid var(--color-borde-dorado);
+        }
+
+        .indice-rapido a:hover {
+            background-color: var(--color-fondo-articulo);
+        }
+        
+        .introduccion p {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        /* Estilos de Títulos de Sección */
+        h3.titulo {
+            border: 2px solid var(--color-borde-dorado);
+            border-radius: 50px;
+            padding: 15px 30px;
+            box-shadow: 0 4px 10px var(--color-sombra);
+            background-color: var(--color-fondo-titulo);
+            margin-top: 50px;
+            margin-bottom: 30px;
+            display: inline-block; /* Hacemos que el fondo se ajuste al texto */
+        }
+
+        /* MEJORA 1 & 5: Flexbox y Diseño Responsivo para Artículos */
+        article {
+            border: 2px solid var(--color-borde-dorado);
+            border-radius: 30px; /* Un poco menos redondeado para que se vea más moderno */
+            padding: 30px;
+            box-shadow: 0 8px 20px var(--color-sombra);
+            background-color: var(--color-fondo-articulo);
+            /* MEJORA 6: Usamos margen en vez de <br> */
+            margin-bottom: 30px; 
+            text-align: justify;
+            
+            /* FLEXBOX: La magia moderna */
+            display: flex;
+            flex-direction: column; /* En móvil, elementos uno debajo de otro */
+            gap: 25px; /* Espacio entre elementos del flex */
+            align-items: center;
+        }
+
+        article h4 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            width: 100%; /* Asegura que el título ocupe el ancho */
+            text-align: center;
+        }
+
+        article img {
+            height: auto;
+            border-radius: 20px;
+            /* En móvil la imagen es grande y centrada */
+            max-width: 100%; 
+            width: auto;
+            max-height: 300px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        article .contenido-texto {
+            flex: 1; /* El texto ocupa el espacio restante */
+        }
+
+        /* MEJORA 5: Media Query para pantallas grandes (Desktop) */
+        @media (min-width: 768px) {
+            article {
+                flex-direction: row-reverse; /* Pone la imagen a la derecha (reverse) */
+                align-items: flex-start; /* Alinea texto e imagen arriba */
+                text-align: left;
+            }
+             article h4 {
+                text-align: left;
+            }
+
+            article img {
+                /* En desktop, limitamos el ancho de la imagen */
+                max-width: 35%;
+                margin-left: 30px; /* Separación extra si está a la derecha */
+            }
+        }
+
+        /* MEJORA 2: Footer en el flujo normal */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 15px;
+            border-top: 2px solid var(--color-borde-dorado); /* Solo borde superior queda mejor */
+            background-color: #2c2d36;
+            font-size: 14px;
+            color: #ccc;
+            /* Eliminado position: fixed y width */
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💎 Las 16 Joyas Naturales de España: Parques Nacionales 🌲</h1>
+            <p>Información detallada sobre las áreas naturales más protegidas y valiosas del país.</p>
+            
+            <nav class="indice-rapido" aria-label="Índice de contenidos">
+                <h2>🧭 Índice Rápido</h2>
+                <ul>
+                    <li><a href="#parques-peninsulares">P.N. Peninsulares e Insulares</a></li>
+                    <li><a href="#parques-canarias">P.N. Volcánicos de Canarias 🌋</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <section class="introduccion">
+                <p>La Red de Parques Nacionales de España está compuesta por 16 espacios protegidos que salvaguardan la diversidad de ecosistemas únicos, desde las cumbres nevadas y profundos cañones hasta los humedales cruciales y los paisajes volcánicos. A continuación, exploramos brevemente cada uno de ellos.</p>
+            </section>
+            <section>
+                <h3 id="parques-peninsulares" class="titulo">Parques Nacionales Peninsulares e Insulares (Baleares)</h3>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>1. Picos de Europa (1918)</h4>
+                        <p><strong>Ubicación:</strong> Asturias, Cantabria y León (Cordillera Cantábrica). <br>
+                        <strong>Ecosistema:</strong> Alta montaña atlántica. <br>
+                        Uno de los parques más antiguos, famoso por sus impresionantes macizos calcáreos, profundos desfiladeros (como la Garganta del Cares) y lagos glaciares (como los Lagos de Covadonga). Es un hábitat vital para el rebeco, el oso pardo y el urogallo.
+                        </p>
+                    </div>
+                    <img src="https://www.turismoasturias.es/documents/39908/1404151/Picu-Urriellu.jpg/2148a5f0-5a10-d94c-8a3c-0e44a13087f0?t=1681125125691" alt="Vista del Picu Urriellu en Picos de Europa">
+                </article>
+
+                <article>
+                    <div class="contenido-texto">
+                        <h4>2. Ordesa y Monte Perdido (1918)</h4>
+                        <p><strong>Ubicación:</strong> Huesca (Pirineo Aragonés). <br>
+                        <strong>Ecosistema:</strong> Alta montaña. <br>
+                        Famoso por sus espectaculares valles y cañones glaciares (Ordesa, Añisclo, Pineta y Escuaín), dominados por el macizo de Monte Perdido (el macizo calcáreo más alto de Europa). Destaca la cascada de la Cola de Caballo y sus densos hayedos.</p>
+                    </div>
+                    <img src="https://www.escapadarural.com/blog/wp-content/uploads/2022/03/AdobeStock_61204967_WP_08.webp" alt="Valle glaciar en el Parque Nacional de Ordesa">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>3. Aigüestortes i Estany de Sant Maurici (1955)</h4>
+                        <p><strong>Ubicación:</strong> Lérida (Pirineo Catalán). <br>
+                        <strong>Ecosistema:</strong> Alta montaña atlántica.<br>
+                        Su nombre significa "aguas tortuosas", reflejando su paisaje de casi 200 lagos (estanys) y meandros de alta montaña. Es el mejor ejemplo del Pirineo con la típica cubeta de origen glaciar, poblado de bosques de abetos y pino negro.</p>
+                    </div>
+                    <img src="https://www.aiguestortescampingresort.com/wp-content/uploads/portada-1668x1080.jpg" alt="Lago de alta montaña en Aigüestortes">
+                </article>
+
+                <article>
+                    <div class="contenido-texto">
+                        <h4>4. Doñana (1969)</h4>
+                        <p><strong>Ubicación:</strong> Huelva, Sevilla y Cádiz (Andalucía). <br>
+                        <strong>Ecosistema:</strong> Humedal (Marismas). <br>
+                        El humedal más importante de Europa. Un **mosaico de ecosistemas** (marismas, dunas móviles, cotos y playas) crucial para la migración de miles de aves. Es el hogar de especies muy amenazadas como el lince ibérico y el águila imperial ibérica.</p>
+                    </div>
+                    <img src="https://www.umadivulga.uma.es/wp-content/uploads/2021/09/Paisaje-de-Donana.jpg" alt="Marismas y aves en el Parque Nacional de Doñana">
+                </article>
+
+                <article>
+                    <div class="contenido-texto">
+                        <h4>5. Tablas de Daimiel (1973)</h4>
+                        <p><strong>Ubicación:</strong> Ciudad Real (Castilla-La Mancha). <br>
+                        <strong>Ecosistema:</strong> Humedal. <br>
+                        Un ejemplo de humedal de llanura, formado por los desbordamientos de los ríos Guadiana y Cigüela. Es un importante refugio para la **avifauna acuática**, caracterizado por la vegetación palustre (carrizos y aneas).</p>
+                    </div>
+                    <img src="https://www.turismociudadreal.com/wp-content/uploads/2024/12/1560504539_tablas-9.jpg" alt="Pasarelas de madera sobre el humedal de las Tablas de Daimiel">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>6. Timanfaya (1974)</h4>
+                        <p><strong>Ubicación:</strong> Lanzarote (Islas Canarias). <br>
+                        <strong>Ecosistema:</strong> Volcánico (Macaronésico). <br>
+                        Un paisaje dramático y casi lunar, creado por las erupciones volcánicas del siglo XVIII. Destaca por su ausencia de vegetación en vastas zonas, sus formaciones geológicas y las anomalías geotérmicas.</p>
+                    </div>
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/94/67/d8/lanzarote-timanfaya-park.jpg?w=900&h=500&s=1" alt="Paisaje volcánico y géiser en Timanfaya">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>7. Garajonay (1981)</h4>
+                        <p><strong>Ubicación:</strong> La Gomera (Islas Canarias). <br>
+                        <strong>Ecosistema:</strong> Bosque de laurisilva (Macaronésico). <br>
+                        Alberga una de las mejores y más extensas muestras de laurisilva (bosque subtropical húmedo) del mundo, un vestigio de la vegetación que cubría el sur de Europa hace millones de años. Es Patrimonio de la Humanidad por la UNESCO.</p>
+                    </div>
+                    <img src="https://lagomera.travel/sites/default/files/styles/masonry_image/public/resources/resource_image/parque_nacional_garajonay-la_gomera_4.jpg?itok=egqk81zl" alt="Bosque húmedo de laurisilva en Garajonay">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>8. Archipiélago de Cabrera (1991)</h4>
+                        <p><strong>Ubicación:</strong> Islas Baleares. <br>
+                        <strong>Ecosistema:</strong> Marítimo-terrestre. <br>
+                        Compuesto por un conjunto de islas e islotes al sur de Mallorca. Es un espacio de gran valor por la biodiversidad de sus fondos marinos, donde abundan las praderas de Posidonia oceánica, y por sus aves marinas</p>
+                    </div>
+                    <img src="https://froala-editor.s3.amazonaws.com/0d03c1cf0a99fa11292d5c4b354116d5bbd577c0.jpg" alt="Vista aérea del archipiélago y castillo de Cabrera">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>9. Cabañeros (1995)</h4>
+                        <p><strong>Ubicación:</strong> Ciudad Real y Toledo (Castilla-La Mancha). <br>
+                        <strong>Ecosistema:</strong> Bosque mediterráneo. <br>
+                        Uno de los mejores y más extensos ejemplos de **bosque mediterráneo** de la Península. Es famoso por la "Raña", una llanura donde se observan grandes concentraciones de fauna (ciervos, jabalíes), y por ser refugio del águila imperial ibérica y el buitre negro.</p>
+                    </div>
+                    <img src="https://www.escapadarural.com/blog/wp-content/uploads/AdobeStock_240043597-scaled.jpeg" alt="Ciervos en la raña de Cabañeros">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>10. Sierra Nevada (1999)</h4>
+                        <p><strong>Ubicación:</strong> Granada y Almería (Andalucía). <br>
+                        <strong>Ecosistema:</strong> Alta y media montaña mediterránea. <br>
+                        Contiene el pico más alto de la península ibérica, el Mulhacén (3.479 m). Su gran altura y aislamiento geográfico han provocado una flora única con la mayor cantidad de especies vegetales endémicas de Europa.</p>
+                    </div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Sierra_Nevada_desde_el_embalse_del_Cubillas%2C_en_Atarfe_%28Granada%29.jpg" alt="Vista de las montañas de Sierra Nevada">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>11. Islas Atlánticas de Galicia (2002)</h4>
+                        <p><strong>Ubicación:</strong> Pontevedra y La Coruña (Galicia). <br>
+                        <strong>Ecosistema:</strong> Marítimo-terrestre (Atlántico). <br>
+                        Compuesto por los archipiélagos de Cíes, Ons, Sálvora y Cortegada. Destaca por sus acantilados y dunas, y por ser uno de los principales enclaves para la cría de aves marinas de la Península Ibérica, como la gaviota patiamarilla.</p>
+                    </div>
+                    <img src="https://www.apartamentos3000.com/blog/wp-content/uploads/2018/05/cover-islas-atlanticas-945x448.jpg" alt="Playa de Rodas en las Islas Cíes">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>12. Monfragüe (2007)</h4>
+                        <p><strong>Ubicación:</strong> Cáceres (Extremadura).<br>
+                        <strong>Ecosistema:</strong> Bosque y matorral mediterráneo.<br>
+                        Cruce de los ríos Tajo y Tiétar, creando **roquedos y dehesas** que son un paraíso para la ornitología. Es el mejor lugar para observar grandes rapaces como el buitre negro, el águila imperial ibérica y el águila perdicera.</p>
+                    </div>
+                    <img src="https://www.guiarepsol.com/content/dam/repsol-guia/contenidos-imagenes/viajar/vamos-de-excursion/escapada-por-el-parque-nacional-de-monfrague/gr-cms-media-featured_images-1835-e865cce0-fe3b-48cc-9cff-7bc57a1ad829-monfrague_extrasetting.jpg.transform/rp-rendition-md/image.jpg" alt="Salto del Gitano y río Tajo en Monfragüe">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>13. Sierra de Guadarrama (2013)</h4>
+                        <p><strong>Ubicación:</strong> Madrid y Segovia (Castilla y León). <br>
+                        <strong>Ecosistema:</strong> Alta y media montaña mediterránea. <br>
+                        Un espacio de alta montaña muy cercano a la capital. Destacan sus **bosques de pino silvestre**, sus circos y lagunas glaciares (como Peñalara) y su formación rocosa más emblemática: La Pedriza.</p>
+                    </div>
+                    <img src="https://content-viajes.nationalgeographic.com.es/medio/2024/04/09/sierra-guadarrama_848c54a9_1088978903_240409094705_1280x854.jpg" alt="Paisaje de montaña en la Sierra de Guadarrama">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>14. Sierra de las Nieves (2021)</h4>
+                        <p><strong>Ubicación:</strong> Málaga (Andalucía). <br>
+                        <strong>Ecosistema:</strong> Media montaña mediterránea.. <br>
+                        El parque más joven de la red. Es famoso mundialmente por sus extensos **bosques de pinsapo**, un abeto relíctico de la Era Terciaria que solo se encuentra en esta sierra y otras cercanas. Presenta un relieve kárstico con profundas simas.</p>
+                    </div>
+                    <img src="https://www.ruralsierrasol.es/wp-content/uploads/2022/07/Que-ver-en-el-Parque-Natural-de-la-Sierra-de-las-Nieves.jpg" alt="Bosque de pinsapos en la Sierra de las Nieves">
+                </article>
+
+                <h3 id="parques-canarias" class="titulo">Parques Nacionales Volcánicos de Canarias 🌋</h3>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>15. Teide (1954)</h4>
+                        <p><strong>Ubicación:</strong> Tenerife (Islas Canarias). <br>
+                        <strong>Ecosistema:</strong> Volcánico (Macaronésico). <br>
+                        Alberga el **pico más alto de España** (3.715 m) y la impresionante Caldera de Las Cañadas. Es el Parque Nacional más visitado de España y uno de los principales del mundo. Destaca por su geomorfología y sus endemismos como el Tajinaste rojo y la Violeta del Teide.  </p>
+                    </div>
+                    <img src="https://www.parquenacionalteide.com/wp-content/uploads/volcan-del-teide.jpg" alt="El Teide y roques de García">
+                </article>
+                
+                <article>
+                    <div class="contenido-texto">
+                        <h4>16. Caldera de Taburiente (1954)</h4>
+                        <p><strong>Ubicación:</strong> La Palma (Islas Canarias). <br>
+                        <strong>Ecosistema:</strong> Volcánico (Macaronésico). <br>
+                        Formado por una **gigantesca depresión (caldera)** de 8 km de diámetro, erosionada por barrancos. Está densamente poblado de pino canario y surcado por numerosos arroyos y saltos de agua.</p>
+                    </div>
+                    <img src="https://www.spain.info/export/sites/segtur/.content/imagenes/galeria-destacados/parques-nacionales/cascada-colores-caldera-taburiente-s385352341.jpg" alt="Interior de la Caldera de Taburiente">
+                </article>
+            </section>   
+        </main>
+    </div> <footer>
+        <p>© 2024 Información sobre Parques Nacionales de España. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
